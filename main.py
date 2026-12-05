@@ -1,35 +1,64 @@
 from fastapi import FastAPI
+import json
 
 
 
-list_of_games = []
 
+def load_games():
+    with open("games.json", "r") as file:
+        list_of_games = json.load(file)
+    return list_of_games               
+  
+def save_games(games):
+    with open("games.json", "w") as file:
+        json.dump(games, file, indent=4)
+    
 def add_game(games):
     title = input("Type the name of game: ")
     genre = input("Type the genre of game: ")
-    rating = int(input("Type the rating of game: "))
-    game = {
-            "title": title,
-            "genre": genre,
-            "rating": rating
-    }
+    
+    title = title.strip()
+    genre = genre.strip()
+        
     
     if not title.strip() or not genre.strip():
         print("Title and genre cannot be empty")
-    else:
-        games.append(game)
+        return
+
+    while True:
+        try:
+            rating = int(input("Type the rating of game: "))
+        except ValueError:
+            print("You must enter a number!")
+            continue
+
+        if rating < 1 or rating > 10:
+            print("Rating must be between 1 and 10")
+        else:
+            break
         
+    game = {
+        "title": title,
+        "genre": genre,
+        "rating": rating
+    }
+    
+    games.append(game)
+    save_games(games)
+            
     
     
     
 def show_games(games):
+    if not games:
+        print("Your library is empty")
+        return
+    
     print("Your games: \n")
     for i,game in enumerate(games, start=1):
         print(f"{i}. {game["title"]} | {game["genre"]} | {game["rating"]}")
     
-    if not games:
-        print("Your library is empty")
-        return
+    
         
     
 def find_game(game):
@@ -40,18 +69,16 @@ def find_game(game):
     for i in game:
         if i["title"] == name:
             found = True
-        else:
-            found
             
     if found == False:
         print(f"No, the '{name}' is not here")
     else:
         print(f"Yes, the '{name}' is here")
         
-def remove_game(game):
+def remove_game(games):
     name = input("Type the game that u wanna delete from the list: ")
     found = False
-    for i in game:
+    for i in games:
         if i["title"] == name:
             found = True
             break
@@ -61,10 +88,14 @@ def remove_game(game):
     if found == False:
         print("There is no game in the list with this name, or something wrong")
     else:
-        game.remove(i)
+        games.remove(i)
+        save_games(games)
         print(f"The {name} is succsesfull deleted from the list")
-        
-  
+
+
+list_of_games = load_games()
+print(type(list_of_games))
+print(list_of_games)
   
 while True:
     print("1. Add game")

@@ -1,6 +1,5 @@
-// list_of_games = [{
-//     "title": "The Witcher 3",
-//     "genre": "RPG",
-//     "status": "Completed",
-//     "rating": 10
-// }]
+{
+    "title": "\u0444\u0456\u0432",
+    "genre": "\u0444\u0456\u0432",
+    "rating": 10
+}
