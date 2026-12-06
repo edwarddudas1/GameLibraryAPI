@@ -1,5 +1,17 @@
-{
-    "title": "\u0444\u0456\u0432",
-    "genre": "\u0444\u0456\u0432",
-    "rating": 10
-}
+[
+    {
+        "title": "The Witcher 3",
+        "genre": "RPG",
+        "rating": 10
+    },
+    {
+        "title": "Cyberpunk",
+        "genre": "RPG",
+        "rating": 10
+    },
+    {
+        "title": "asd",
+        "genre": "asd",
+        "rating": 10
+    }
+]

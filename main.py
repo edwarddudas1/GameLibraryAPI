@@ -1,13 +1,14 @@
 from fastapi import FastAPI
 import json
+import os
 
 
 
 
 def load_games():
     with open("games.json", "r") as file:
-        list_of_games = json.load(file)
-    return list_of_games               
+        games = json.load(file)
+    return games               
   
 def save_games(games):
     with open("games.json", "w") as file:
@@ -94,8 +95,9 @@ def remove_game(games):
 
 
 list_of_games = load_games()
-print(type(list_of_games))
-print(list_of_games)
+# print("Loaded:", type(list_of_games), list_of_games)
+# print(type(list_of_games))
+# print(list_of_games)
   
 while True:
     print("1. Add game")
